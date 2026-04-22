@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog do João</title>
+
+  <!-- REQUISITO 2 (CSS): arquivo CSS externo separado do HTML -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- REQUISITO 1 (HTML semântico): tag <header> -->
+  <header>
+
+    <!-- REQUISITO 1: título principal h1 -->
+    <h1>Blog do João</h1>
+    <p>Escrevendo sobre o que eu aprendo no dia a dia</p>
+
+    <!-- REQUISITO 1 (HTML semântico): tag <nav> -->
+    <!-- REQUISITO 3 (responsividade): no mobile o menu vira coluna (ver style.css @media 480px) -->
+    <nav>
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#posts">Posts</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+
+  </header>
+
+  <!-- REQUISITO 1 (HTML semântico): tag <main> -->
+  <main>
+
+    <!-- REQUISITO 3 (layout com Flexbox): posts + sidebar lado a lado no desktop -->
+    <!-- No tablet (768px) vira coluna única — ver style.css .conteudo-principal -->
+    <div class="conteudo-principal">
+
+      <!-- REQUISITO 1 (HTML semântico): tag <section> -->
+      <section id="posts">
+
+        <!-- REQUISITO 1: título h2 -->
+        <h2>Posts recentes</h2>
+
+        <!-- REQUISITO 1 (HTML semântico): tag <article> — usada 3 vezes, uma por post -->
+        <article>
+          <!-- REQUISITO 1: título h3 dentro do article -->
+          <h3>O que aprendi estudando HTML</h3>
+          <p class="data">Publicado em: 10 de abril de 2025</p>
+          <p>
+            Faz alguns meses que comecei a estudar HTML e foi bem mais fácil do que eu pensava.
+            As tags são bastante intuitivas e com um pouco de prática você já consegue montar
+            uma página básica. O mais difícil pra mim foi entender a diferença entre tags de bloco
+            e tags inline, mas depois que caiu a ficha ficou tranquilo.
+          </p>
+          <a href="#">Continuar lendo...</a>
+        </article>
+
+        <article>
+          <h3>Minha experiência com CSS Flexbox</h3>
+          <p class="data">Publicado em: 15 de abril de 2025</p>
+          <p>
+            CSS sempre foi a parte que eu mais tinha dificuldade. Colocar as coisas no lugar certo
+            na tela parecia impossível às vezes. Mas aí eu descobri o Flexbox e mudou tudo.
+            Com poucas propriedades você já consegue alinhar elementos de um jeito muito mais fácil.
+            Ainda estou aprendendo mas já consigo usar o básico.
+          </p>
+          <a href="#">Continuar lendo...</a>
+        </article>
+
+        <article>
+          <h3>Por que eu comecei a estudar programação</h3>
+          <p class="data">Publicado em: 20 de abril de 2025</p>
+          <p>
+            Sempre fui curioso com tecnologia mas nunca tinha tentado programar de verdade.
+            Aí um amigo me mostrou um curso gratuito online e resolvi tentar. No começo foi
+            bem confuso, mas fui indo devagar e hoje já consigo fazer coisas simples. Ainda
+            tenho muito a aprender mas tô gostando bastante.
+          </p>
+          <a href="#">Continuar lendo...</a>
+        </article>
+
+      </section>
+
+      <!-- REQUISITO 1 (HTML semântico): tag <aside> (barra lateral) -->
+      <aside>
+
+        <h3>Categorias</h3>
+        <!-- REQUISITO 1: lista <ul> -->
+        <ul>
+          <li><a href="#">HTML (3)</a></li>
+          <li><a href="#">CSS (2)</a></li>
+          <li><a href="#">JavaScript (1)</a></li>
+          <li><a href="#">Dicas (4)</a></li>
+        </ul>
+
+        <h3>Posts populares</h3>
+        <!-- REQUISITO 1: outra lista <ul> -->
+        <ul>
+          <li><a href="#">O que aprendi com HTML</a></li>
+          <li><a href="#">Minha experiência com Flexbox</a></li>
+          <li><a href="#">Por que estudar programação</a></li>
+        </ul>
+
+      </aside>
+
+    </div>
+
+    <!-- REQUISITO 1 (HTML semântico): segunda <section> -->
+    <section id="sobre">
+      <h2>Sobre o blog</h2>
+      <p>
+        Esse blog foi criado por João Silva, estudante de Sistemas de Informação.
+        O objetivo é registrar o que estou aprendendo e quem sabe ajudar outras pessoas
+        que estão começando também. Não sou expert em nada, só estou documentando minha jornada.
+      </p>
+    </section>
+
+    <!-- REQUISITO 1 (HTML semântico): terceira <section> com formulário acessível -->
+    <section id="contato">
+      <h2>Contato</h2>
+      <p>Quer mandar uma mensagem? Preencha o formulário abaixo:</p>
+
+      <!-- REQUISITO 1: formulário acessível — cada campo tem <label for="..."> ligado ao id do input -->
+      <form>
+        <div class="campo">
+          <label for="nome">Nome:</label>
+          <input type="text" id="nome" name="nome" placeholder="Seu nome" />
+        </div>
+
+        <div class="campo">
+          <label for="email">E-mail:</label>
+          <input type="email" id="email" name="email" placeholder="seu@email.com" />
+        </div>
+
+        <div class="campo">
+          <label for="mensagem">Mensagem:</label>
+          <textarea id="mensagem" name="mensagem" rows="5" placeholder="Digite sua mensagem..."></textarea>
+        </div>
+
+        <button type="submit">Enviar</button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- REQUISITO 1 (HTML semântico): tag <footer> -->
+  <footer>
+    <p>&copy; 2025 Blog do João</p>
+  </footer>
+
+</body>
+</html>

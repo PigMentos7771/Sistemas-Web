@@ -1,0 +1,322 @@
+/* reset basico */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* REQUISITO 2 (CSS): estilização consistente — fonte, cor de fundo e espaçamento padrão definidos aqui */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* =========
+   HEADER
+========= */
+
+/* REQUISITO 2 (CSS): cor de fundo, tipografia e espaçamento consistentes */
+header {
+  background-color: #3a7bd5;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 2rem;
+  margin-bottom: 5px;
+}
+
+header p {
+  font-size: 0.95rem;
+  margin-bottom: 15px;
+  color: #d0e4ff;
+}
+
+/* REQUISITO 3 (layout com Flexbox): menu em linha usando flex */
+nav ul {
+  list-style: none;
+  display: flex;           /* Flexbox no menu */
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;         /* quebra linha se não couber */
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  padding: 6px 14px;
+  background-color: #2960b0;
+  border-radius: 4px;
+}
+
+nav ul li a:hover {
+  background-color: #1e4d94;
+}
+
+/* =========
+   MAIN
+========= */
+main {
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 0 15px;
+}
+
+/* REQUISITO 3 (layout com Flexbox): posts e sidebar lado a lado no desktop */
+.conteudo-principal {
+  display: flex;    /* Flexbox aqui! */
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+/* =========
+   POSTS
+========= */
+#posts {
+  flex: 3; /* ocupa 3 partes do espaço */
+}
+
+#posts h2 {
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #3a7bd5;
+  padding-bottom: 5px;
+}
+
+article {
+  background-color: white;
+  border: 1px solid #ddd;
+  padding: 18px;
+  margin-bottom: 20px;
+  border-radius: 5px;
+}
+
+article h3 {
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+  color: #3a7bd5;
+}
+
+.data {
+  font-size: 0.85rem;
+  color: #888;
+  margin-bottom: 10px;
+}
+
+article p {
+  margin-bottom: 12px;
+}
+
+article a {
+  color: #3a7bd5;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+article a:hover {
+  text-decoration: underline;
+}
+
+/* =========
+   SIDEBAR
+========= */
+aside {
+  flex: 1; /* ocupa 1 parte do espaço */
+  min-width: 180px;
+}
+
+aside h3 {
+  font-size: 1rem;
+  margin-bottom: 10px;
+  margin-top: 20px;
+  color: #3a7bd5;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 4px;
+}
+
+aside h3:first-child {
+  margin-top: 0;
+}
+
+aside ul {
+  list-style: none;
+}
+
+aside ul li {
+  margin-bottom: 7px;
+  font-size: 0.9rem;
+}
+
+aside ul li a {
+  color: #333;
+  text-decoration: none;
+}
+
+aside ul li a:hover {
+  color: #3a7bd5;
+}
+
+/* =========
+   SOBRE
+========= */
+#sobre {
+  background-color: white;
+  border: 1px solid #ddd;
+  padding: 20px;
+  border-radius: 5px;
+  margin-bottom: 30px;
+}
+
+#sobre h2 {
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+  border-bottom: 2px solid #3a7bd5;
+  padding-bottom: 5px;
+}
+
+/* =========
+   CONTATO
+========= */
+#contato {
+  background-color: white;
+  border: 1px solid #ddd;
+  padding: 20px;
+  border-radius: 5px;
+  margin-bottom: 30px;
+}
+
+#contato h2 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+  border-bottom: 2px solid #3a7bd5;
+  padding-bottom: 5px;
+}
+
+#contato p {
+  margin-bottom: 15px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 14px;
+  gap: 4px;
+}
+
+label {
+  font-size: 0.95rem;
+  font-weight: bold;
+}
+
+input, textarea {
+  padding: 9px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  font-family: Arial, sans-serif;
+  width: 100%;
+}
+
+input:focus, textarea:focus {
+  border-color: #3a7bd5;
+  outline: none;
+}
+
+button[type="submit"] {
+  background-color: #3a7bd5;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button[type="submit"]:hover {
+  background-color: #2960b0;
+}
+
+/* =========
+   FOOTER
+========= */
+footer {
+  background-color: #3a7bd5;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  font-size: 0.9rem;
+}
+
+/* ==============================================
+   REQUISITO 3 (responsividade): MEDIA QUERIES
+   Testando nos 3 breakpoints pedidos
+============================================== */
+
+/* --- BREAKPOINT 1: Tablet (max 768px) ---
+   Equivale ao teste em ~768px pedido no trabalho.
+   Mudança principal: posts e sidebar que ficavam
+   lado a lado agora empilham em coluna única.      */
+@media (max-width: 768px) {
+
+  .conteudo-principal {
+    flex-direction: column; /* colunas viram linhas */
+  }
+
+  aside {
+    min-width: 100%;
+  }
+
+  header h1 {
+    font-size: 1.6rem;
+  }
+}
+
+/* --- BREAKPOINT 2: Mobile (max 480px) ---
+   Equivale ao teste em ~320px–480px.
+   Mudança principal: menu de navegação vira coluna. */
+@media (max-width: 480px) {
+
+  nav ul {
+    flex-direction: column; /* menu responsivo vira coluna */
+    align-items: center;
+  }
+
+  header h1 {
+    font-size: 1.4rem;
+  }
+
+  article {
+    padding: 14px;
+  }
+
+  #posts h2, #sobre h2, #contato h2 {
+    font-size: 1.2rem;
+  }
+}
+
+/* --- BREAKPOINT 3: Mobile pequeno (max 320px) ---
+   Equivale ao teste em 320px pedido no trabalho.
+   Ajustes finos de fonte e padding.                */
+@media (max-width: 320px) {
+
+  body {
+    font-size: 0.9rem;
+  }
+
+  header {
+    padding: 14px 10px;
+  }
+
+  main {
+    padding: 0 10px;
+  }
+
+  nav ul li a {
+    font-size: 0.85rem;
+    padding: 5px 10px;
+  }
+}
